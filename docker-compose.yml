@@ -1,0 +1,13 @@
+# MongoDB runs on Atlas (MONGO_URI in .env); these run locally.
+services:
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+  # Catches outgoing email for testing. Inbox: http://localhost:8025
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"

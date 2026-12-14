@@ -1,0 +1,13 @@
+{
+  "name": "restaurant-microservices",
+  "private": true,
+  "workspaces": ["shared", "services/*", "client"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "infra": "docker compose up -d",
+    "seed": "npm run seed -w restaurant-service",
+    "dev": "concurrently -n gateway,restaurant,order,notify,client -c blue,yellow,cyan,magenta,green \"npm run dev -w api-gateway\" \"npm run dev -w restaurant-service\" \"npm run dev -w order-service\" \"npm run dev -w notification-service\" \"npm run dev -w client\"",
+    "test:e2e": "node --env-file-if-exists=.env scripts/e2e.mjs"
+  },
+  "devDependencies": { "concurrently": "^9.0.0" }
+}
